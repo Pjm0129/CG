@@ -182,6 +182,8 @@ public class PickupItem : MonoBehaviour
             healAmount
         );
 
+        GameSoundManager.Play(GameSound.Heal);
+
         Debug.Log(
             $"[ITEM] HEAL +{healAmount}"
         );
@@ -266,6 +268,7 @@ public class PickupItem : MonoBehaviour
         shield.ActivateShield(
             reflectDuration
         );
+        GameSoundManager.Play(GameSound.Shield);
 
         Debug.Log(
             $"[ITEM] REFLECT SHIELD / " +

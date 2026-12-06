@@ -3,297 +3,154 @@ using UnityEngine;
 public class MissionDevice : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField]
-    private MissionManager missionManager;
-
-    [SerializeField]
-    private Renderer deviceRenderer;
+    [SerializeField] private MissionManager missionManager;
+    [SerializeField] private Renderer deviceRenderer;
 
     [Header("Activation Settings")]
-    [SerializeField]
-    private float activationRadius = 2f;
-
-    [SerializeField]
-    private float activationTime = 2f;
+    [SerializeField] private float activationRadius = 2f;
+    [SerializeField] private float activationTime = 2f;
 
     [Header("Colors")]
-    [SerializeField]
-    private Color idleColor =
-        Color.gray;
-
-    [SerializeField]
-    private Color chargingColor =
-        Color.yellow;
-
-    [SerializeField]
-    private Color activatedColor =
-        Color.green;
+    [SerializeField] private Color idleColor = Color.gray;
+    [SerializeField] private Color chargingColor = Color.yellow;
+    [SerializeField] private Color activatedColor = Color.green;
 
     private float chargeTimer;
-
     private bool activated;
-
-    private bool availableForLevel =
-        true;
-
-    private MaterialPropertyBlock
-        colorBlock;
-
-    // =====================================================
-    // UNITY
-    // =====================================================
+    private bool availableForLevel = true;
+    private MaterialPropertyBlock colorBlock;
 
     private void Awake()
     {
         if (deviceRenderer == null)
-        {
-            deviceRenderer =
-                GetComponent<Renderer>();
-        }
+            deviceRenderer = GetComponent<Renderer>();
 
-        colorBlock =
-            new MaterialPropertyBlock();
-
-        SetColor(
-            idleColor
-        );
+        colorBlock = new MaterialPropertyBlock();
+        SetColor(idleColor);
     }
 
     private void Update()
     {
-        if (
-            !availableForLevel ||
+        if (!availableForLevel ||
             activated ||
-            missionManager == null
-        )
+            missionManager == null)
         {
             return;
         }
 
-        if (
-            !missionManager
-                .CanActivateDevices
-        )
+        if (!missionManager.CanActivateDevices)
         {
-            chargeTimer =
-                0f;
-
-            SetColor(
-                idleColor
-            );
-
+            chargeTimer = 0f;
+            SetColor(idleColor);
             return;
         }
 
         Transform playerTransform =
-            missionManager
-                .PlayerTransform;
+            missionManager.PlayerTransform;
 
         if (playerTransform == null)
             return;
 
-        Vector3 playerPosition =
-            playerTransform.position;
+        Vector3 playerPosition = playerTransform.position;
+        Vector3 devicePosition = transform.position;
 
-        Vector3 devicePosition =
-            transform.position;
+        playerPosition.y = 0f;
+        devicePosition.y = 0f;
 
-        playerPosition.y =
-            0f;
+        float distance = Vector3.Distance(
+            playerPosition,
+            devicePosition
+        );
 
-        devicePosition.y =
-            0f;
-
-        float distance =
-            Vector3.Distance(
-                playerPosition,
-                devicePosition
-            );
-
-        if (
-            distance <=
-            activationRadius
-        )
+        if (distance <= activationRadius)
         {
-            chargeTimer +=
-                Time.deltaTime;
+            chargeTimer += Time.deltaTime;
 
-            float progress =
-                Mathf.Clamp01(
-                    chargeTimer /
-                    Mathf.Max(
-                        0.1f,
-                        activationTime
-                    )
-                );
-
-            SetColor(
-                Color.Lerp(
-                    chargingColor,
-                    activatedColor,
-                    progress
-                )
+            float progress = Mathf.Clamp01(
+                chargeTimer / Mathf.Max(0.1f, activationTime)
             );
 
-            if (
-                progress >=
-                1f
-            )
-            {
+            SetColor(Color.Lerp(
+                chargingColor,
+                activatedColor,
+                progress
+            ));
+
+            if (progress >= 1f)
                 ActivateDevice();
-            }
         }
         else
         {
-            chargeTimer =
-                0f;
-
-            SetColor(
-                idleColor
-            );
+            chargeTimer = 0f;
+            SetColor(idleColor);
         }
     }
 
-    // =====================================================
-    // SET MANAGER
-    // =====================================================
-
-    public void SetMissionManager(
-        MissionManager manager)
+    public void SetMissionManager(MissionManager manager)
     {
-        missionManager =
-            manager;
+        missionManager = manager;
     }
 
-    // =====================================================
-    // LEVEL CONTROL
-    // =====================================================
-
-    public void SetAvailableForLevel(
-        bool available)
+    public void SetAvailableForLevel(bool available)
     {
-        availableForLevel =
-            available;
+        availableForLevel = available;
+        chargeTimer = 0f;
+        activated = false;
 
-        chargeTimer =
-            0f;
-
-        activated =
-            false;
-
-        gameObject.SetActive(
-            available
-        );
+        gameObject.SetActive(available);
 
         if (available)
-        {
-            SetColor(
-                idleColor
-            );
-        }
+            SetColor(idleColor);
     }
 
     public void ResetDevice()
     {
-        chargeTimer =
-            0f;
+        chargeTimer = 0f;
+        activated = false;
+        availableForLevel = true;
 
-        activated =
-            false;
-
-        availableForLevel =
-            true;
-
-        SetColor(
-            idleColor
-        );
+        SetColor(idleColor);
     }
-
-    // =====================================================
-    // ACTIVATE
-    // =====================================================
 
     private void ActivateDevice()
     {
-        if (
-            activated ||
-            !availableForLevel
-        )
-        {
+        if (activated || !availableForLevel)
             return;
-        }
 
-        activated =
-            true;
+        activated = true;
+        chargeTimer = activationTime;
 
-        chargeTimer =
-            activationTime;
+        SetColor(activatedColor);
 
-        SetColor(
-            activatedColor
-        );
+        GameSoundManager.Play(GameSound.DeviceComplete);
 
-        if (
-            missionManager != null
-        )
-        {
-            missionManager
-                .RegisterActivatedDevice(
-                    this
-                );
-        }
+        if (missionManager != null)
+            missionManager.RegisterActivatedDevice(this);
     }
 
-    // =====================================================
-    // COLOR
-    // =====================================================
-
-    private void SetColor(
-        Color color)
+    private void SetColor(Color color)
     {
         if (deviceRenderer == null)
             return;
 
         if (colorBlock == null)
-        {
-            colorBlock =
-                new MaterialPropertyBlock();
-        }
+            colorBlock = new MaterialPropertyBlock();
 
-        deviceRenderer.GetPropertyBlock(
-            colorBlock
-        );
+        deviceRenderer.GetPropertyBlock(colorBlock);
 
-        colorBlock.SetColor(
-            "_BaseColor",
-            color
-        );
+        colorBlock.SetColor("_BaseColor", color);
+        colorBlock.SetColor("_Color", color);
 
-        colorBlock.SetColor(
-            "_Color",
-            color
-        );
-
-        deviceRenderer.SetPropertyBlock(
-            colorBlock
-        );
+        deviceRenderer.SetPropertyBlock(colorBlock);
     }
-
-    // =====================================================
-    // GIZMO
-    // =====================================================
 
     private void OnDrawGizmosSelected()
     {
-        Gizmos.color =
-            Color.yellow;
+        Gizmos.color = Color.yellow;
 
         Gizmos.DrawWireSphere(
             transform.position,
-            Mathf.Max(
-                0f,
-                activationRadius
-            )
+            Mathf.Max(0f, activationRadius)
         );
     }
 }

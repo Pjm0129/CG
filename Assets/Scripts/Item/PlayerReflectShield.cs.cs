@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,8 +6,6 @@ public class PlayerReflectShield : MonoBehaviour
     [Header("Reflect Settings")]
     [SerializeField] private float reflectRadius = 2.5f;
     [SerializeField] private float defaultDuration = 5f;
-
-    [Tooltip("반사된 탄환이 바로 다시 반사되는 것을 막는 최소 시간")]
     [SerializeField] private float reflectCooldown = 0.15f;
 
     [Header("Shield VFX")]
@@ -24,56 +21,64 @@ public class PlayerReflectShield : MonoBehaviour
     [SerializeField] private Vector3 shieldVFXLocalEulerAngles = Vector3.zero;
 
     private bool shieldActive;
-    private Coroutine shieldRoutine;
+    private float shieldEndTime;
+
     private GameObject shieldVisual;
 
     private readonly Dictionary<int, float> reflectedBullets =
         new Dictionary<int, float>();
 
-    public bool IsActive => shieldActive;
+    private readonly List<int> removeList = new List<int>();
+
+    public bool IsActive =>
+        shieldActive && RemainingTime > 0f;
+
+    public float RemainingTime =>
+        shieldActive
+            ? Mathf.Max(0f, shieldEndTime - Time.time)
+            : 0f;
 
     private void Update()
     {
         if (!shieldActive)
             return;
 
-        ReflectNearbyBullets();
+        if (Time.time >= shieldEndTime)
+        {
+            EndShield();
+            return;
+        }
+
+        if (Time.timeScale <= 0f)
+            return;
+
         CleanupCooldownList();
+        ReflectNearbyBullets();
     }
 
     public void ActivateShield(float duration)
     {
-        duration = duration > 0f ? duration : defaultDuration;
+        if (!isActiveAndEnabled)
+            return;
 
-        // 재획득 시 지속시간만 갱신하고 기존 VFX는 유지한다.
-        if (shieldRoutine != null)
-        {
-            StopCoroutine(shieldRoutine);
-            shieldRoutine = null;
-        }
+        float safeDuration = duration > 0f
+            ? duration
+            : Mathf.Max(0.1f, defaultDuration);
 
+        shieldEndTime = Time.time + safeDuration;
         shieldActive = true;
-        CreateShieldVisual();
 
-        shieldRoutine = StartCoroutine(ShieldRoutine(duration));
-
-        Debug.Log($"[ITEM] REFLECT SHIELD ON / {duration}s");
-    }
-
-    private IEnumerator ShieldRoutine(float duration)
-    {
-        yield return new WaitForSeconds(duration);
-        EndShield();
+        if (shieldVisual == null)
+            CreateShieldVisual();
     }
 
     private void EndShield()
     {
         shieldActive = false;
+        shieldEndTime = 0f;
+
         RemoveShieldVisual();
         reflectedBullets.Clear();
-        shieldRoutine = null;
-
-        Debug.Log("[ITEM] REFLECT SHIELD OFF");
     }
 
     private void ReflectNearbyBullets()
@@ -85,10 +90,8 @@ public class PlayerReflectShield : MonoBehaviour
         Vector3 playerPosition = transform.position;
         playerPosition.y = 0f;
 
-        for (int i = 0; i < bullets.Length; i++)
+        foreach (Bullet bullet in bullets)
         {
-            Bullet bullet = bullets[i];
-
             if (bullet == null)
                 continue;
 
@@ -100,12 +103,8 @@ public class PlayerReflectShield : MonoBehaviour
             Vector3 bulletPosition = bullet.transform.position;
             bulletPosition.y = 0f;
 
-            float distance = Vector3.Distance(
-                playerPosition,
-                bulletPosition
-            );
-
-            if (distance > reflectRadius)
+            if (Vector3.Distance(playerPosition, bulletPosition)
+                > reflectRadius)
                 continue;
 
             Vector3 direction =
@@ -114,23 +113,22 @@ public class PlayerReflectShield : MonoBehaviour
             direction.y = 0f;
 
             if (direction.sqrMagnitude <= 0.001f)
+            {
                 direction = transform.forward;
+                direction.y = 0f;
 
-            direction.Normalize();
+                if (direction.sqrMagnitude <= 0.001f)
+                    direction = Vector3.forward;
+            }
 
-            bullet.Initialize(direction);
+            bullet.Initialize(direction.normalized);
             reflectedBullets[id] = Time.time;
-
-            Debug.Log("[ReflectShield] Bullet Reflected");
         }
     }
 
     private void CleanupCooldownList()
     {
-        if (reflectedBullets.Count == 0)
-            return;
-
-        List<int> removeList = new List<int>();
+        removeList.Clear();
 
         foreach (KeyValuePair<int, float> pair in reflectedBullets)
         {
@@ -138,8 +136,8 @@ public class PlayerReflectShield : MonoBehaviour
                 removeList.Add(pair.Key);
         }
 
-        for (int i = 0; i < removeList.Count; i++)
-            reflectedBullets.Remove(removeList[i]);
+        foreach (int id in removeList)
+            reflectedBullets.Remove(id);
     }
 
     private void CreateShieldVisual()
@@ -189,14 +187,6 @@ public class PlayerReflectShield : MonoBehaviour
 
     private void OnDisable()
     {
-        if (shieldRoutine != null)
-        {
-            StopCoroutine(shieldRoutine);
-            shieldRoutine = null;
-        }
-
-        shieldActive = false;
-        RemoveShieldVisual();
-        reflectedBullets.Clear();
+        EndShield();
     }
 }
