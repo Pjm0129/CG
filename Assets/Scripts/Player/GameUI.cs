@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
@@ -9,6 +10,9 @@ using StarterAssets;
 [DisallowMultipleComponent]
 public class GameUI : MonoBehaviour
 {
+    [Header("Button Sound")]
+    [SerializeField] private float sceneChangeDelay = 0.3f;
+
     private PlayerHealth health;
     private GameObject canvasObject;
     private GameObject gameOverPanel;
@@ -18,10 +22,12 @@ public class GameUI : MonoBehaviour
     private Text resultTitle;
     private Image hpFill;
     private Font uiFont;
+
     private float survivalTime;
     private bool gameOver;
     private bool changingScene;
     private bool initialized;
+
     private float previousTimeScale;
     private CursorLockMode previousCursorLock;
     private bool previousCursorVisible;
@@ -33,6 +39,7 @@ public class GameUI : MonoBehaviour
 
         initialized = true;
         health = playerHealth;
+
         previousTimeScale = Time.timeScale;
         previousCursorLock = Cursor.lockState;
         previousCursorVisible = Cursor.visible;
@@ -88,9 +95,8 @@ public class GameUI : MonoBehaviour
         RectTransform root =
             canvasObject.GetComponent<RectTransform>();
 
-        Color panelColor = new Color(
-            0.035f, 0.05f, 0.09f, 0.9f
-        );
+        Color panelColor =
+            new Color(0.035f, 0.05f, 0.09f, 0.9f);
 
         RectTransform hpPanel = MakePanel(
             "Health Panel", root, panelColor
@@ -190,6 +196,7 @@ public class GameUI : MonoBehaviour
         );
 
         Stretch(overlay);
+
         overlay.GetComponent<Image>().raycastTarget = true;
         gameOverPanel = overlay.gameObject;
 
@@ -267,7 +274,8 @@ public class GameUI : MonoBehaviour
             );
 
             events.transform.SetParent(
-                canvasObject.transform, false
+                canvasObject.transform,
+                false
             );
 
             events.AddComponent<InputSystemUIInputModule>();
@@ -310,7 +318,9 @@ public class GameUI : MonoBehaviour
 
         resultTitle.text = "GAME OVER";
         resultTitle.color = new Color(1f, 0.38f, 0.4f);
-        resultText.text = "SURVIVED  " + FormatTime(survivalTime);
+
+        resultText.text =
+            "SURVIVED  " + FormatTime(survivalTime);
 
         ShowResultScreen();
     }
@@ -322,7 +332,9 @@ public class GameUI : MonoBehaviour
 
         resultTitle.text = "MISSION CLEAR";
         resultTitle.color = new Color(0.2f, 0.87f, 0.65f);
-        resultText.text = "CLEAR TIME  " + FormatTime(survivalTime);
+
+        resultText.text =
+            "CLEAR TIME  " + FormatTime(survivalTime);
 
         ShowResultScreen();
     }
@@ -371,22 +383,58 @@ public class GameUI : MonoBehaviour
         if (changingScene)
             return;
 
-        changingScene = true;
-        Time.timeScale = 1f;
+        string scenePath =
+            SceneManager.GetActiveScene().path;
 
-        SceneManager.LoadScene(
-            SceneManager.GetActiveScene().buildIndex
-        );
+        BeginSceneChange(scenePath);
     }
 
     private void ReturnToLobby()
     {
+        if (changingScene || health == null)
+            return;
+
+        BeginSceneChange(health.LobbySceneName);
+    }
+
+    private void BeginSceneChange(string sceneName)
+    {
         if (changingScene)
             return;
 
+        if (string.IsNullOrEmpty(sceneName) ||
+            !Application.CanStreamedLevelBeLoaded(sceneName))
+        {
+            Debug.LogError(
+                "[GameUI] 씬을 불러올 수 없습니다. " +
+                "Build Profiles의 Scene List를 확인해주세요: " +
+                sceneName
+            );
+
+            return;
+        }
+
         changingScene = true;
+
+        Button[] buttons =
+            gameOverPanel.GetComponentsInChildren<Button>(true);
+
+        foreach (Button button in buttons)
+            button.interactable = false;
+
+        GameSoundManager.Play(GameSound.Click);
+
+        StartCoroutine(ChangeSceneRoutine(sceneName));
+    }
+
+    private IEnumerator ChangeSceneRoutine(string sceneName)
+    {
+        yield return new WaitForSecondsRealtime(
+            Mathf.Max(0f, sceneChangeDelay)
+        );
+
         Time.timeScale = 1f;
-        SceneManager.LoadScene(health.LobbySceneName);
+        SceneManager.LoadScene(sceneName);
     }
 
     private void OnDestroy()
@@ -466,7 +514,9 @@ public class GameUI : MonoBehaviour
         UnityEngine.Events.UnityAction action)
     {
         RectTransform rect = MakePanel(
-            objectName, parent, color
+            objectName,
+            parent,
+            color
         );
 
         Place(

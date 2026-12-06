@@ -425,6 +425,9 @@ public class HazardZone : MonoBehaviour
         // 폭발 이펙트
         SpawnExplosion();
 
+        // 폭발 효과음 (피격 여부와 관계없이 재생)
+        GameSoundManager.Play(GameSound.HazardExplosion);
+
         // 데미지 판정
         ApplyDamage();
 

@@ -396,6 +396,18 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4416926081852918481, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
       insertIndex: -1
       addedObject: {fileID: 777326009}
+    - targetCorrespondingSourceObject: {fileID: 4416926081852918481, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 777326018}
+    - targetCorrespondingSourceObject: {fileID: 4416926081852918481, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 777326017}
+    - targetCorrespondingSourceObject: {fileID: 4416926081852918481, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 777326016}
+    - targetCorrespondingSourceObject: {fileID: 4416926081852918481, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 777326015}
   m_SourcePrefab: {fileID: 100100000, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
 --- !u!4 &91397058 stripped
 Transform:
@@ -538,7 +550,7 @@ MonoBehaviour:
   radialColor: {r: 1, g: 0, b: 1, a: 1}
   spiralMaterial: {fileID: 2100000, guid: f034729df63b7b64cbc1bd7dd61dcfbe, type: 2}
   spiralColor: {r: 0.25, g: 1, b: 0.55, a: 1}
-  singleBurstCount: 3
+  singleBurstCount: 10
   burstShotInterval: 0.2
   spreadBulletCount: 5
   spreadAngle: 45
@@ -1277,7 +1289,7 @@ MonoBehaviour:
   radialColor: {r: 1, g: 0, b: 1, a: 1}
   spiralMaterial: {fileID: 2100000, guid: f034729df63b7b64cbc1bd7dd61dcfbe, type: 2}
   spiralColor: {r: 0.25, g: 1, b: 0.55, a: 1}
-  singleBurstCount: 3
+  singleBurstCount: 10
   burstShotInterval: 0.2
   spreadBulletCount: 5
   spreadAngle: 45
@@ -1994,7 +2006,7 @@ MonoBehaviour:
   radialColor: {r: 1, g: 0, b: 1, a: 1}
   spiralMaterial: {fileID: 2100000, guid: f034729df63b7b64cbc1bd7dd61dcfbe, type: 2}
   spiralColor: {r: 0.25, g: 1, b: 0.55, a: 1}
-  singleBurstCount: 3
+  singleBurstCount: 10
   burstShotInterval: 0.2
   spreadBulletCount: 5
   spreadAngle: 45
@@ -2298,6 +2310,54 @@ MonoBehaviour:
   shieldVFXPrefab: {fileID: 7314526620251459061, guid: ccf28ea29cf499744ac31bab90073aba, type: 3}
   shieldVFXLocalPosition: {x: 0, y: 1, z: 0}
   shieldVFXLocalEulerAngles: {x: 0, y: 0, z: 0}
+--- !u!114 &777326015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 777325973}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49663a7e86bb62f4fae4b5af9eca4f62, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
+--- !u!114 &777326016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 777325973}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31b2124846cc0c3488740b23311dd80a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemEffectUI
+--- !u!114 &777326017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 777325973}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2664ea40e3c38a7409bd62d41ba9e6e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DashCooldownUI
+--- !u!114 &777326018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 777325973}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ed16544f3e8b8c4ab549419d92e9b83, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSoundFeedback
 --- !u!1 &781496714
 GameObject:
   m_ObjectHideFlags: 0
@@ -2883,7 +2943,7 @@ MonoBehaviour:
   radialColor: {r: 1, g: 0, b: 1, a: 1}
   spiralMaterial: {fileID: 2100000, guid: f034729df63b7b64cbc1bd7dd61dcfbe, type: 2}
   spiralColor: {r: 0.25, g: 1, b: 0.55, a: 1}
-  singleBurstCount: 3
+  singleBurstCount: 10
   burstShotInterval: 0.2
   spreadBulletCount: 5
   spreadAngle: 45
@@ -2966,7 +3026,7 @@ MonoBehaviour:
   radialColor: {r: 1, g: 0, b: 1, a: 1}
   spiralMaterial: {fileID: 2100000, guid: f034729df63b7b64cbc1bd7dd61dcfbe, type: 2}
   spiralColor: {r: 0.25, g: 1, b: 0.55, a: 1}
-  singleBurstCount: 3
+  singleBurstCount: 10
   burstShotInterval: 0.2
   spreadBulletCount: 5
   spreadAngle: 45
@@ -3637,7 +3697,7 @@ MonoBehaviour:
   radialColor: {r: 1, g: 0, b: 1, a: 1}
   spiralMaterial: {fileID: 2100000, guid: f034729df63b7b64cbc1bd7dd61dcfbe, type: 2}
   spiralColor: {r: 0.25, g: 1, b: 0.55, a: 1}
-  singleBurstCount: 3
+  singleBurstCount: 10
   burstShotInterval: 0.2
   spreadBulletCount: 5
   spreadAngle: 45
@@ -4317,6 +4377,70 @@ Transform:
   m_Children: []
   m_Father: {fileID: 21796200}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1675297242
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1675297244}
+  - component: {fileID: 1675297243}
+  m_Layer: 0
+  m_Name: GameSoundManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1675297243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1675297242}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee58c8a23c165ad46a8fd5ae09924b66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameSoundManager
+  hit: {fileID: 8300000, guid: 756c22a235003b44ca7e3f3b5dd23cf2, type: 3}
+  dash: {fileID: 8300000, guid: a90b6d45dff915d458dc041ea6ca5d1c, type: 3}
+  heal: {fileID: 8300000, guid: e131bc149b8ae3641b42952b57b12846, type: 3}
+  speed: {fileID: 8300000, guid: af08257848fd197479fea36e1c043cf2, type: 3}
+  shield: {fileID: 8300000, guid: ee3abfac093eb8b49b9ddeb104e351f7, type: 3}
+  effectEnd: {fileID: 0}
+  reflect: {fileID: 0}
+  turretFire: {fileID: 0}
+  hazardExplosion: {fileID: 8300000, guid: 76830b59e6d85154da85d0ba4e8e4f8b, type: 3}
+  hazardExplosionVolume: 0.6
+  deviceComplete: {fileID: 8300000, guid: f17bd18b83acc7a48a7b6b76e34f14a0, type: 3}
+  stageChange: {fileID: 0}
+  exitOpen: {fileID: 0}
+  missionComplete: {fileID: 0}
+  gameOver: {fileID: 8300000, guid: 6f8efc98d86ee9941b363e1cf4e2b09a, type: 3}
+  pause: {fileID: 0}
+  resume: {fileID: 0}
+  click: {fileID: 8300000, guid: 4ba0bcf1be2d85a40af2c3dafaf9d95c, type: 3}
+  gameplayVolume: 0.4
+  notificationVolume: 0.6
+--- !u!4 &1675297244
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1675297242}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 12.82233, y: 0.3, z: -12.30098}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1680876742
 GameObject:
   m_ObjectHideFlags: 0
@@ -4407,7 +4531,7 @@ MonoBehaviour:
   radialColor: {r: 1, g: 0, b: 1, a: 1}
   spiralMaterial: {fileID: 2100000, guid: f034729df63b7b64cbc1bd7dd61dcfbe, type: 2}
   spiralColor: {r: 0.25, g: 1, b: 0.55, a: 1}
-  singleBurstCount: 3
+  singleBurstCount: 10
   burstShotInterval: 0.2
   spreadBulletCount: 5
   spreadAngle: 45
@@ -4598,7 +4722,7 @@ MonoBehaviour:
   radialColor: {r: 1, g: 0, b: 1, a: 1}
   spiralMaterial: {fileID: 2100000, guid: f034729df63b7b64cbc1bd7dd61dcfbe, type: 2}
   spiralColor: {r: 0.25, g: 1, b: 0.55, a: 1}
-  singleBurstCount: 3
+  singleBurstCount: 10
   burstShotInterval: 0.2
   spreadBulletCount: 5
   spreadAngle: 45
@@ -5913,3 +6037,4 @@ SceneRoots:
   - {fileID: 1583483773}
   - {fileID: 1828899464}
   - {fileID: 27016150855520815}
+  - {fileID: 1675297244}
